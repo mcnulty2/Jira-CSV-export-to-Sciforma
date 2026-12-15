@@ -1,9 +1,9 @@
 package com.github.mcnulty2.timesaver.containers;
 
 import com.codeborne.selenide.SelenideElement;
+import com.github.mcnulty2.timesaver.containers.utils.UiActions;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.By;
-import org.openqa.selenium.interactions.Actions;
 
 import java.util.List;
 
@@ -25,16 +25,10 @@ public class HoursContainer {
             }
             for (String hoursForDay : weeklyTimes) {
                 if (!hoursForDay.replace(",", ".").equals("0.00")) {
-                    Actions a = new Actions(day.getWrappedDriver());
-                    int c = 0;
-                    while (c < 10 && (!day.find("input").exists() || !day.find("input").attr("value").equals(hoursForDay))) {
-                        a.sendKeys(day, hoursForDay).build().perform();
-                        c++;
-                    }
+                    UiActions.typeSlowlyWithRetry(day, hoursForDay, 100, 10);
                 }
                 day = day.sibling(0);
             }
         }
     }
-
 }

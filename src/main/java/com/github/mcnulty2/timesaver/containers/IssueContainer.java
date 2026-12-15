@@ -2,10 +2,10 @@ package com.github.mcnulty2.timesaver.containers;
 
 import com.codeborne.selenide.SelenideElement;
 import com.github.mcnulty2.timesaver.data.EnumTranslations;
+import com.github.mcnulty2.timesaver.containers.utils.UiActions;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
-import org.openqa.selenium.interactions.Actions;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -27,10 +27,9 @@ public class IssueContainer {
         SelenideElement topContainer = dialogTitle.ancestor("container").preceding(0);
         SelenideElement monday = topContainer.find(By.xpath(".//div[contains(text(), '" + weeklyDates.get(0).getDayOfMonth() + "')]"));
         SelenideElement notesTd = monday.ancestor("td").sibling(1);
-        for (String issue: weeklyIssues) {
+        for (String issue : weeklyIssues) {
             if (StringUtils.isNotEmpty(issue)) {
-                Actions a = new Actions(notesTd.getWrappedDriver());
-                a.sendKeys(notesTd, issue).build().perform();
+                UiActions.typeSlowlyWithRetry(notesTd, issue, 50, 10);
             }
             notesTd = notesTd.ancestor("tr").sibling(0).find("td").sibling(1);
         }
